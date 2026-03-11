@@ -1,0 +1,8 @@
+{
+  "name": "AEK AUDIO SCRIPT MASTER 8K",
+  "description": "Professional AI-powered film script and content generation tool for Khmer creators.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

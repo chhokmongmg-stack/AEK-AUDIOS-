@@ -1,0 +1,90 @@
+<div class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10 h-16 flex items-center px-4 md:px-8 justify-between">
+    <div class="flex items-center gap-4">
+      <a routerLink="/" class="text-xl md:text-2xl font-black tracking-tighter flex items-center gap-2">
+        <span class="bg-white text-black px-2 py-0.5 rounded">AEK</span>
+        <span class="hidden sm:inline">AUDIO SCRIPT MASTER 8K</span>
+      </a>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest">
+      <a routerLink="/browse" routerLinkActive="text-primary" class="hover:text-primary transition-colors">Browse</a>
+      <a routerLink="/scripts" routerLinkActive="text-primary" class="hover:text-primary transition-colors">Scripts</a>
+      <a routerLink="/visuals" routerLinkActive="text-primary" class="hover:text-primary transition-colors">Visuals</a>
+      <a routerLink="/audio" routerLinkActive="text-primary" class="hover:text-primary transition-colors">Audio</a>
+      <a routerLink="/analysis" routerLinkActive="text-primary" class="hover:text-primary transition-colors">Analysis</a>
+      <a routerLink="/chat" routerLinkActive="text-primary" class="hover:text-primary transition-colors">Chat</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <button class="p-2 hover:bg-white/10 rounded-full transition-colors">
+        <mat-icon>search</mat-icon>
+      </button>
+      <button (click)="toggleMenu()" class="p-2 hover:bg-white/10 rounded-full transition-colors">
+        <mat-icon>{{ isMenuOpen() ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  @if (isMenuOpen()) {
+    <div class="fixed inset-0 z-40 bg-black pt-20 px-8 flex flex-col gap-6 text-2xl font-bold uppercase tracking-widest animate-in fade-in slide-in-from-top-4 duration-300">
+      <a (click)="toggleMenu()" routerLink="/browse" class="hover:text-primary">Browse</a>
+      <a (click)="toggleMenu()" routerLink="/scripts" class="hover:text-primary">Scripts</a>
+      <a (click)="toggleMenu()" routerLink="/visuals" class="hover:text-primary">Visuals</a>
+      <a (click)="toggleMenu()" routerLink="/audio" class="hover:text-primary">Audio</a>
+      <a (click)="toggleMenu()" routerLink="/analysis" class="hover:text-primary">Analysis</a>
+      <a (click)="toggleMenu()" routerLink="/chat" class="hover:text-primary">Chat</a>
+      <div class="mt-auto pb-12 flex flex-col gap-4 text-sm font-normal normal-case text-zinc-500">
+        <a href="#">About Us</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+  }
+
+  <!-- Main Content -->
+  <main class="flex-grow pt-16">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-white/10 py-12 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div class="col-span-1 md:col-span-2">
+        <div class="text-2xl font-black tracking-tighter mb-4">AEK AUDIO SCRIPT MASTER 8K</div>
+        <p class="text-zinc-500 max-w-md">
+          The industry's leading AI-powered research and production tool for Khmer filmmakers and content creators.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm mb-4">Resources</h4>
+        <ul class="text-zinc-500 space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">Browse Titles</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Browse Shots</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Decks</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm mb-4">Company</h4>
+        <ul class="text-zinc-500 space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Terms of Use</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Help</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest text-zinc-600">
+      <div>© 2026 AEK AUDIO SCRIPT MASTER 8K - ALL RIGHTS RESERVED.</div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white">Instagram</a>
+        <a href="#" class="hover:text-white">Twitter</a>
+        <a href="#" class="hover:text-white">Facebook</a>
+      </div>
+    </div>
+  </footer>
+</div>
